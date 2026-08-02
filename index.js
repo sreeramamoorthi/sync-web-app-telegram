@@ -32,7 +32,7 @@ async function testBot() {
 testBot();
 
 app.get("/", (req, res) => {
-    res.send("Telegram Bot Running");
+    res.send("Telegram Bot Running updated");
 });
 
 // Send Message API
