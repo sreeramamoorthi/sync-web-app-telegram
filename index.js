@@ -86,6 +86,7 @@ async function pollTelegram() {
 
             const chatId = update.message.chat.id;
             const text = update.message.text || "";
+            const firstName = update.message.from.first_name || "there";
 
             console.log("Message:", text);
 
@@ -107,7 +108,7 @@ async function pollTelegram() {
 
                 case "hello":
                 case "hi":
-                    reply = "Hello Sree 👋";
+                    reply = `Hello ${firstName} 👋`;
                     break;
 
                 default:
@@ -122,11 +123,8 @@ async function pollTelegram() {
         }
 
     } catch (err) {
-
         console.log(err.response?.data || err.message);
-
     }
-
 }
 
 setInterval(pollTelegram, 2000);
